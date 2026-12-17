@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Income Management — FinSight AI</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+    <link href="css/dashboard.css" rel="stylesheet">
+    <link href="css/responsive.css" rel="stylesheet">
+</head>
+<body>
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+    <div class="app-shell">
+        <aside id="app-sidebar" class="sidebar"></aside>
+        <div class="main-wrapper">
+            <header id="app-topbar" class="topbar"></header>
+            <main class="page-content">
+                <div class="row g-4">
+                    <div class="col-lg-4">
+                        <div class="fintech-card p-4">
+                            <h6 id="inc-form-title" class="fw-bold mb-3">Add New Income</h6>
+                            <form id="income-form">
+                                <input type="hidden" id="inc-id">
+                                <div class="mb-3">
+                                    <label class="form-label" for="inc-source">Income Source *</label>
+                                    <select id="inc-source" class="form-select" required>
+                                        <option value="Salary">Salary</option>
+                                        <option value="Freelancing">Freelancing</option>
+                                        <option value="Business">Business</option>
+                                        <option value="Scholarship">Scholarship</option>
+                                        <option value="Investments">Investments</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label" for="inc-amount">Amount *</label>
+                                    <input type="number" id="inc-amount" class="form-control" min="0.01" step="0.01" placeholder="e.g. 25000" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label" for="inc-date">Date *</label>
+                                    <input type="date" id="inc-date" class="form-control" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label" for="inc-description">Description</label>
+                                    <input type="text" id="inc-description" class="form-control" placeholder="Monthly stipend / client project">
+                                </div>
+                                <div class="d-flex gap-2">
+                                    <button type="submit" id="inc-submit-btn" class="btn btn-success flex-fill fw-semibold">Save Income</button>
+                                    <button type="button" id="inc-cancel-edit" class="btn btn-outline-secondary d-none">Cancel</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-8">
+                        <div class="row g-3 mb-3">
+                            <div class="col-sm-6"><div class="kpi-card"><div class="kpi-label">Filtered Total Income</div><div id="inc-summary-total" class="kpi-value text-success">₹0.00</div></div></div>
+                            <div class="col-sm-6"><div class="kpi-card"><div class="kpi-label">Income Entries</div><div id="inc-summary-count" class="kpi-value">0</div></div></div>
+                        </div>
+
+                        <div class="fintech-card p-3 mb-3">
+                            <form id="income-filter-form" class="row g-2 align-items-end">
+                                <div class="col-md-3">
+                                    <label class="form-label">Search</label>
+                                    <input type="text" id="inc-filter-search" class="form-control form-control-sm" placeholder="Keyword...">
+                                </div>
+                                <div class="col-md-2">
+                                    <label class="form-label">Source</label>
+                                    <select id="inc-filter-source" class="form-select form-select-sm">
+                                        <option value="">All</option>
+                                        <option>Salary</option><option>Freelancing</option><option>Business</option>
+                                        <option>Scholarship</option><option>Investments</option><option>Other</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-2">
+                                    <label class="form-label">From</label>
+                                    <input type="date" id="inc-filter-start" class="form-control form-control-sm">
+                                </div>
+                                <div class="col-md-2">
+                                    <label class="form-label">To</label>
+                                    <input type="date" id="inc-filter-end" class="form-control form-control-sm">
+                                </div>
+                                <div class="col-md-3 d-flex gap-1">
+                                    <select id="inc-sort-by" class="form-select form-select-sm">
+                                        <option value="income_date">Date</option>
+                                        <option value="amount">Amount</option>
+                                    </select>
+                                    <select id="inc-sort-order" class="form-select form-select-sm">
+                                        <option value="DESC">Desc</option>
+                                        <option value="ASC">Asc</option>
+                                    </select>
+                                </div>
+                                <div class="col-12 d-flex gap-2">
+                                    <button type="submit" class="btn btn-primary btn-sm">Filter</button>
+                                    <button type="button" id="inc-filter-reset" class="btn btn-outline-secondary btn-sm">Reset</button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <div class="fintech-card">
+                            <div class="card-header-clean"><span class="fw-bold">Income History</span></div>
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th>Date</th>
+                                            <th>Source</th>
+                                            <th>Description</th>
+                                            <th class="text-end">Amount</th>
+                                            <th class="text-end">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="income-table-body"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/income.js"></script>
+</body>
+</html>

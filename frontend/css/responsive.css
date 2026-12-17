@@ -1,0 +1,51 @@
+/* ==========================================================================
+   Responsive Breakpoints for Mobile, Tablet, and Desktop
+   ========================================================================== */
+
+.sidebar-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    z-index: 1035;
+}
+
+.sidebar-backdrop.show {
+    display: block;
+}
+
+@media (max-width: 991.98px) {
+    .sidebar {
+        transform: translateX(-100%);
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .main-wrapper {
+        margin-left: 0;
+    }
+
+    .topbar {
+        padding: 0 16px;
+    }
+
+    .page-content {
+        padding: 16px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .auth-card {
+        padding: 24px 20px;
+    }
+
+    .kpi-value {
+        font-size: 1.3rem;
+    }
+
+    .chart-container {
+        height: 240px;
+    }
+}

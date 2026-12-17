@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard — FinSight AI</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+    <link href="css/dashboard.css" rel="stylesheet">
+    <link href="css/responsive.css" rel="stylesheet">
+</head>
+<body>
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+    <div class="app-shell">
+        <aside id="app-sidebar" class="sidebar"></aside>
+        <div class="main-wrapper">
+            <header id="app-topbar" class="topbar"></header>
+            <main class="page-content">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+                    <div>
+                        <span class="text-muted small">Select reference month for budget & recommendation evaluation:</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <input type="month" id="dash-month-filter" class="form-control form-control-sm" style="width: 170px;">
+                    </div>
+                </div>
+
+                <!-- 8 Financial Summary KPI Cards -->
+                <div class="row g-3 mb-4">
+                    <div class="col-sm-6 col-xl-3">
+                        <div class="kpi-card">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <div class="kpi-label">Total Income</div>
+                                    <div id="kpi-total-income" class="kpi-value text-success">₹0.00</div>
+                                </div>
+                                <div class="kpi-icon kpi-icon-income"><i class="bi bi-arrow-down-left"></i></div>
+                            </div>
+                            <small class="text-muted">Recorded across all income entries</small>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-xl-3">
+                        <div class="kpi-card">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <div class="kpi-label">Total Expenses</div>
+                                    <div id="kpi-total-expenses" class="kpi-value text-danger">₹0.00</div>
+                                </div>
+                                <div class="kpi-icon kpi-icon-expense"><i class="bi bi-arrow-up-right"></i></div>
+                            </div>
+                            <small class="text-muted">Cumulative recorded expenditure</small>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-xl-3">
+                        <div class="kpi-card">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <div class="kpi-label">Current Savings</div>
+                                    <div id="kpi-current-savings" class="kpi-value text-primary">₹0.00</div>
+                                </div>
+                                <div class="kpi-icon kpi-icon-primary"><i class="bi bi-piggy-bank"></i></div>
+                            </div>
+                            <small id="kpi-savings-pct" class="text-muted">0% savings rate</small>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-xl-3">
+                        <div class="kpi-card">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <div class="kpi-label">Remaining Budget</div>
+                                    <div id="kpi-remaining-budget" class="kpi-value">₹0.00</div>
+                                </div>
+                                <div class="kpi-icon kpi-icon-primary"><i class="bi bi-pie-chart"></i></div>
+                            </div>
+                            <small id="kpi-budget-sub" class="text-muted">Out of ₹0.00 budget</small>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-xl-4">
+                        <div class="kpi-card">
+                            <div class="kpi-label">Total Transactions</div>
+                            <div id="kpi-total-transactions" class="kpi-value">0</div>
+                            <small class="text-muted">Combined income & expense records</small>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-xl-4">
+                        <div class="kpi-card">
+                            <div class="kpi-label">Highest Spending Category</div>
+                            <div id="kpi-highest-cat" class="kpi-value fs-4">N/A</div>
+                            <small id="kpi-highest-cat-amt" class="text-muted">₹0.00</small>
+                        </div>
+                    </div>
+                    <div class="col-sm-12 col-xl-4">
+                        <div class="kpi-card">
+                            <div class="kpi-label">Average Daily Spending</div>
+                            <div id="kpi-avg-daily" class="kpi-value">₹0.00</div>
+                            <small class="text-muted">Average across active expense days</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ML Insights Strip -->
+                <div class="ml-insight-banner mb-4">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+                        <h6 class="fw-bold mb-0"><i class="bi bi-cpu text-primary me-2"></i>Local Machine Learning Summary</h6>
+                        <a href="ml_insights.html" class="btn btn-sm btn-outline-primary">Open Full ML Insights</a>
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <div class="fintech-card p-3 h-100">
+                                <div class="small text-muted fw-semibold">Predicted Next Month Expenses</div>
+                                <div id="ml-predicted-expense" class="fs-5 fw-bold text-primary mt-1">-</div>
+                                <small id="ml-predicted-msg" class="text-muted d-block mt-1"></small>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="fintech-card p-3 h-100">
+                                <div class="small text-muted fw-semibold">Spending Behavior Profile (K-Means)</div>
+                                <div id="ml-spending-profile" class="fs-5 fw-bold mt-1" style="color: var(--color-ml);">-</div>
+                                <small id="ml-spending-msg" class="text-muted d-block mt-1"></small>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="fintech-card p-3 h-100">
+                                <div class="small text-muted fw-semibold">Auto-Categorized Transactions (RF)</div>
+                                <div id="ml-auto-cat-count" class="fs-5 fw-bold text-success mt-1">0</div>
+                                <small id="ml-corrected-count" class="text-muted d-block mt-1">0 manually refined</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6 Core Dashboard Charts -->
+                <div class="row g-4 mb-4">
+                    <div class="col-lg-6">
+                        <div class="fintech-card h-100">
+                            <div class="card-header-clean"><span class="fw-bold">1. Income vs Expenses</span></div>
+                            <div class="card-body-clean"><div class="chart-container"><canvas id="chart-income-expense"></canvas></div></div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="fintech-card h-100">
+                            <div class="card-header-clean"><span class="fw-bold">2. Category-wise Expense Distribution</span></div>
+                            <div class="card-body-clean"><div class="chart-container"><canvas id="chart-category-dist"></canvas></div></div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="fintech-card h-100">
+                            <div class="card-header-clean"><span class="fw-bold">3. Monthly Spending Trends</span></div>
+                            <div class="card-body-clean"><div class="chart-container"><canvas id="chart-spending-trends"></canvas></div></div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="fintech-card h-100">
+                            <div class="card-header-clean"><span class="fw-bold">4. Monthly Savings Trends</span></div>
+                            <div class="card-body-clean"><div class="chart-container"><canvas id="chart-savings-trends"></canvas></div></div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="fintech-card h-100">
+                            <div class="card-header-clean"><span class="fw-bold">5. Budget Utilization (%)</span></div>
+                            <div class="card-body-clean"><div class="chart-container"><canvas id="chart-budget-util"></canvas></div></div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="fintech-card h-100">
+                            <div class="card-header-clean"><span class="fw-bold">6. Expense Prediction (Estimate)</span></div>
+                            <div class="card-body-clean"><div class="chart-container"><canvas id="chart-expense-prediction"></canvas></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recommendations + Recent Transactions -->
+                <div class="row g-4">
+                    <div class="col-lg-5">
+                        <div class="fintech-card h-100">
+                            <div class="card-header-clean">
+                                <span class="fw-bold"><i class="bi bi-lightbulb text-warning me-2"></i>Personalized Recommendations</span>
+                            </div>
+                            <div id="dashboard-recommendations" class="card-body-clean"></div>
+                        </div>
+                    </div>
+                    <div class="col-lg-7">
+                        <div class="fintech-card h-100">
+                            <div class="card-header-clean">
+                                <span class="fw-bold">Recent Expense Transactions</span>
+                                <a href="transactions.html" class="btn btn-sm btn-outline-secondary">View All</a>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th>Date</th>
+                                            <th>Description</th>
+                                            <th>Category</th>
+                                            <th>Method</th>
+                                            <th class="text-end">Amount</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="recent-transactions-body"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

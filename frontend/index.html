@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinSight AI — Personal Finance Manager</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body class="auth-page">
+    <div class="container py-5">
+        <div class="row align-items-center g-5 text-white">
+            <div class="col-lg-7">
+                <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill bg-white bg-opacity-10 border border-white border-opacity-25 small mb-3">
+                    <i class="bi bi-cpu"></i> Local Scikit-learn Intelligence • MySQL Powered
+                </div>
+                <h1 class="display-5 fw-bold mb-3">AI-Driven Personal Finance Manager</h1>
+                <p class="lead text-white-50 mb-4">
+                    Track income and expenses, automatically categorize transactions using Random Forest,
+                    forecast future monthly spending with Linear Regression, and analyze spending behavior
+                    via K-Means clustering—100% locally without external APIs.
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="login.html" class="btn btn-primary btn-lg px-4">
+                        <i class="bi bi-box-arrow-in-right me-2"></i>Sign In
+                    </a>
+                    <a href="register.html" class="btn btn-outline-light btn-lg px-4">
+                        <i class="bi bi-person-plus me-2"></i>Create Account
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="auth-card">
+                    <div class="d-flex align-items-center gap-3 mb-4">
+                        <div class="brand-mark"><i class="bi bi-wallet2"></i></div>
+                        <div>
+                            <h5 class="mb-0 fw-bold">Core ML Capabilities</h5>
+                            <small class="text-muted">Three Local Scikit-learn Models</small>
+                        </div>
+                    </div>
+                    <div class="d-flex flex-column gap-3">
+                        <div class="p-3 rounded-3 bg-light border">
+                            <div class="fw-semibold text-primary"><i class="bi bi-tags me-2"></i>Random Forest Classifier</div>
+                            <div class="small text-muted">Auto-categorizes expenses from descriptions with confidence scores & manual feedback support.</div>
+                        </div>
+                        <div class="p-3 rounded-3 bg-light border">
+                            <div class="fw-semibold text-success"><i class="bi bi-graph-up-arrow me-2"></i>Linear Regression</div>
+                            <div class="small text-muted">Predicts next month's estimated expenses from your actual MySQL monthly spending history.</div>
+                        </div>
+                        <div class="p-3 rounded-3 bg-light border">
+                            <div class="fw-semibold text-dark"><i class="bi bi-diagram-3 me-2"></i>K-Means Clustering</div>
+                            <div class="small text-muted">Identifies Low, Moderate, and High spending profiles with personalized rule-based recommendations.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="js/api.js"></script>
+    <script>
+        // Redirect straight to dashboard if already authenticated
+        FinanceAPI.request("/auth/me", { method: "GET" }, { redirectOn401: false })
+            .then(() => { window.location.href = "dashboard.html"; })
+            .catch(() => {});
+    </script>
+</body>
+</html>
